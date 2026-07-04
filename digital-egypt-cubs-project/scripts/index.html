@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Egypt Cubs Project</title>
+    
+    <!-- ربط مكتبة Bootstrap 5 الجاهزة لتنسيق الشبكة والعناصر -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- ربط أيقونات بوتستراب الرسمية -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- ملف الـ CSS المخصص الخاص بك -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- ملف الجافا سكريبت الخاص بك (مع خاصية defer لضمان تحميل الصفحة أولاً) -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <!-- 1. شريط التنقل (Navigation Bar) -->
+    <header class="bg-white shadow-sm sticky-top">
+        <nav class="navbar navbar-expand-md navbar-light container py-3">
+            <a class="navbar-brand fw-bold text-primary" href="#">iSchool</a>
+            
+            <!-- زر الهامبرجر الخاص بالموبايل (يختفي على الشاشات الكبيرة d-md-none) -->
+            <!-- يعتمد على عنصر checkbox مخفي لفتح القائمة بالـ CSS فقط -->
+            <label for="menu-toggle" class="navbar-toggler d-md-none" style="cursor: pointer;">
+                <span class="navbar-toggler-icon"></span>
+            </label>
+            <input type="checkbox" id="menu-toggle" class="d-none">
+
+            <!-- روابط التنقل للشاشات الكبيرة (تختفي في الموبايل d-none d-md-flex) -->
+            <div class="d-none d-md-flex align-items-center gap-4 ms-auto">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#roadmap" class="nav-link">Roadmap</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#signup" class="btn btn-primary px-4 rounded-pill">Sign Up</a>
+            </div>
+
+            <!-- القائمة الجانبية للموبايل (Mobile Drawer) المحكومة بالـ CSS فقط -->
+            <div class="mobile-drawer d-md-none">
+                <div class="p-4 d-flex flex-column gap-3">
+                    <a href="#hero" class="nav-link fw-bold">Home</a>
+                    <a href="#about" class="nav-link fw-bold">About</a>
+                    <a href="#roadmap" class="nav-link fw-bold">Roadmap</a>
+                    <a href="#courses" class="nav-link fw-bold">Courses</a>
+                    <a href="#faq" class="nav-link fw-bold">FAQ</a>
+                    <a href="#signup" class="btn btn-primary w-100 rounded-pill">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. قسم الواجهة الرئيسية (Hero Section) -->
+        <section id="hero" class="hero-section py-5 d-flex align-items-center">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-md-6">
+                        <h1 id="hero-title" class="display-4 fw-bold mb-3">Shape Your Future With Technology</h1>
+                        <p id="hero-subtitle" class="lead text-muted mb-4">Join the Digital Egypt Cubs initiative and learn elite software engineering skills from absolute scratch.</p>
+                        <a href="#signup" class="btn btn-primary btn-lg px-5 rounded-pill">Get Started</a>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="image-wrapper-16-9 bg-light rounded shadow-sm overflow-hidden">
+                            <img src="../images/images.jpg" alt="Digital Egypt Cubs Hero" class="hero-image" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم عنّا (About Section) -->
+        <section id="about" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">About The Program</h2>
+                <div class="row g-4">
+                    <!-- عمود متجاوب: بجانب بعض في الكمبيوتر وفوق بعض في الموبايل -->
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm text-center">
+                            <i class="bi bi-laptop display-5 text-primary mb-3"></i>
+                            <h3 class="h5 fw-bold">Practical Learning</h3>
+                            <p class="text-muted small mb-0">Build real-world web projects and professional applications throughout your learning path.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm text-center">
+                            <i class="bi bi-award display-5 text-primary mb-3"></i>
+                            <h3 class="h5 fw-bold">Certified Tracking</h3>
+                            <p class="text-muted small mb-0">Get officially accredited certifications from top technology organizations.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-white rounded shadow-sm text-center">
+                            <i class="bi bi-people display-5 text-primary mb-3"></i>
+                            <h3 class="h5 fw-bold">Expert Mentors</h3>
+                            <p class="text-muted small mb-0">Learn directly from seasoned industry experts guiding you every step of the way.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. خارطة الطريق (Roadmap Timeline) -->
+        <section id="roadmap" class="py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Your Roadmap</h2>
+                <div class="roadmap-timeline position-relative mx-auto" style="max-width: 700px;">
+                    <!-- سيتم بناء الخط الرأسي والدوائر المتدرجة بالكامل في ملف التنسيق CSS لاحقاً -->
+                    <div class="roadmap-step mb-4 p-4 border rounded shadow-sm bg-white">
+                        <h3 class="h5 fw-bold">Step 1: HTML & CSS Foundation</h3>
+                        <p class="text-muted mb-0">Master structuring and styling beautiful, modern responsive websites.</p>
+                    </div>
+                    <div class="roadmap-step mb-4 p-4 border rounded shadow-sm bg-white">
+                        <h3 class="h5 fw-bold">Step 2: Component Libraries</h3>
+                        <p class="text-muted mb-0">Accelerate development layout using Bootstrap grids and utilities.</p>
+                    </div>
+                    <div class="roadmap-step mb-4 p-4 border rounded shadow-sm bg-white">
+                        <h3 class="h5 fw-bold">Step 3: JavaScript Programming</h3>
+                        <p class="text-muted mb-0">Implement core programming logic, parallel arrays, and mathematical functions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- 5. شريط التمرير للكورسات (Courses Slider) -->
+<section id="courses" class="py-5 bg-light position-relative overflow-hidden">
+    <div class="container text-center">
+        <h2 class="text-center fw-bold mb-2 section-title">Explore Our Elite Courses</h2>
+        <p class="text-center text-muted mb-4">All course details now live on the dedicated courses page.</p>
+        <a href="courses.html" class="btn btn-primary rounded-pill px-5 py-3">Go to Courses Page</a>
+    </div>
+</section>
+
+        <!-- 6. نموذج التسجيل (Sign Up Form) -->
+        <section id="signup" class="py-5">
+            <div class="container" style="max-width: 600px;">
+                <div class="p-4 border rounded shadow-sm bg-white">
+                    <h2 class="fw-bold mb-4 text-center">Join The Initiative</h2>
+                    <form id="registration-form">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailAddr" class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control" id="emailAddr" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="trackSelect" class="form-label fw-bold">Preferred Tracking Track</label>
+                            <select class="form-select" id="trackSelect" required>
+                                <option value="" selected disabled hidden>Choose your learning path...</option>
+                                <option value="web">Web Development Path</option>
+                                <option value="js">JavaScript Architecture Path</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-bold">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. الأسئلة الشائعة (FAQ) -->
+        <section id="faq" class="py-5 bg-light">
+            <div class="container" style="max-width: 800px;">
+                <h2 class="text-center fw-bold mb-5">Frequently Asked Questions</h2>
+                
+                <!-- السؤال الأول باستخدام التاجات المطلوبة للفتح والإغلاق التلقائي بدون JS -->
+                <details class="mb-3 bg-white p-3 border rounded shadow-sm">
+                    <summary class="fw-bold" style="cursor: pointer;">What is the required technology setup for this path?</summary>
+                    <p class="mt-2 text-muted mb-0">You only need a computer with a modern browser and Visual Studio Code installed. No heavy performance emulators or specialized uninstaller systems are mandatory initially.</p>
+                </details>
+
+                <!-- السؤال الثاني -->
+                <details class="mb-3 bg-white p-3 border rounded shadow-sm">
+                    <summary class="fw-bold" style="cursor: pointer;">How does the CSS-only components approach work?</summary>
+                    <p class="mt-2 text-muted mb-0">It uses intelligent semantic HTML bindings like structural selectors combined with form state tags to control drawers and layouts cleanly without demanding execution layers from app.js scripts.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. التذييل (Footer) -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 text-center text-md-start">
+                    <h2 class="h4 fw-bold text-primary">iSchool Platform</h2>
+                    <p class="text-muted small mb-0">Empowering future generations with elite educational tracking.</p>
+                </div>
+                <div class="col-12 col-md-6 text-center text-md-end">
+                    <p class="text-muted small mb-0">&copy; 2026 Digital Egypt Cubs. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
